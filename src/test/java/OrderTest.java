@@ -1,87 +1,101 @@
 import org.junit.Test;
-import static org.junit.Assert.assertTrue;
+import org.junit.runner.RunWith;
+import org.junit.runners.Parameterized;
 
-public class OrderTest extends BaseUITest{
+import java.util.Arrays;
+import java.util.Collection;
 
-    // Тест с верхней кнопкой "Заказать" и набором тестовых значений 1
-    @Test
-    public void OrderTest_UpperButton1(){
-        mainPage.OpenMainPage();
-        mainPage.AcceptCookiesButton();
+@RunWith(Parameterized.class)
+public class OrderTest extends BaseUITest {
 
-        mainPage.ClickOrderUpperButton();
 
-        orderPage.ClickAndFillNamePlaceHolder1();
-        orderPage.ClickAndFillSurnamePlaceHolder1();
-        orderPage.ClickAndFillAddressPlaceHolder1();
-        orderPage.ClickAndFillStationPlaceHolder1();
-        orderPage.ClickAndFillPhonePlaceHolder1();
+    // Параметры теста
+    private final String testName;
+    //Нажатие верхней или средней кнопки
+    private final OrderButton orderButton;
+    private final String name;
+    private final String surname;
+    private final String address;
+    private final String station;
+    private final String phone;
+    private final String date;
+    private final String rentalPeriod;
+    private final String color;
 
-        orderPage.ClickNextButton();
-
-        orderPage.ClickAndFillDatePlaceHolder1();
-        orderPage.ClickPickTimePlaceHolder1();
-        orderPage.ClickColour1();
-
-        orderPage.ClickFinalOrderButton();
-
-        orderPage.ClickYesOrderButton();
-
-        assertTrue("Сообщение об ошибке не отображается", orderPage.getErrorMessage().isDisplayed());
-
+    // Кнопки "Заказать"
+    public enum OrderButton {
+        UPPER,
+        MIDDLE
     }
 
-    // Тест с верхней кнопкой "Заказать" и набором тестовых значений 2
-
-    @Test
-    public void OrderTestUpperButton2(){
-        mainPage.OpenMainPage();
-        mainPage.AcceptCookiesButton();
-
-        mainPage.ClickOrderUpperButton();
-
-        orderPage.ClickAndFillNamePlaceHolder2();
-        orderPage.ClickAndFillSurnamePlaceHolder2();
-        orderPage.ClickAndFillAddressPlaceHolder2();
-        orderPage.ClickAndFillStationPlaceHolder2();
-        orderPage.ClickAndFillPhonePlaceHolder2();
-
-        orderPage.ClickNextButton();
-
-        orderPage.ClickAndFillDatePlaceHolder2();
-        orderPage.ClickPickTimePlaceHolder2();
-        orderPage.ClickColour2();
-
-        orderPage.ClickFinalOrderButton();
-
-        orderPage.ClickYesOrderButton();
-
+    public OrderTest(String testName, OrderButton orderButton, String name, String surname,
+                     String address, String station, String phone, String date,
+                     String rentalPeriod, String color) {
+        this.testName = testName;
+        this.orderButton = orderButton;
+        this.name = name;
+        this.surname = surname;
+        this.address = address;
+        this.station = station;
+        this.phone = phone;
+        this.date = date;
+        this.rentalPeriod = rentalPeriod;
+        this.color = color;
     }
 
-    // Тест со средней кнопкой "Заказать" и набором тестовых значенийт 3
-    @Test
-    public void OrderTestMiddleBotton() {
-        mainPage.OpenMainPage();
-        mainPage.AcceptCookiesButton();
-
-        mainPage.ClickOrderMiddleButton();
-
-        orderPage.ClickAndFillNamePlaceHolder3();
-        orderPage.ClickAndFillSurnamePlaceHolder3();
-        orderPage.ClickAndFillAddressPlaceHolder3();
-        orderPage.ClickAndFillStationPlaceHolder3();
-        orderPage.ClickAndFillPhonePlaceHolder3();
-
-        orderPage.ClickNextButton();
-
-        orderPage.ClickAndFillDatePlaceHolder3();
-        orderPage.ClickPickTimePlaceHolder3();
-        orderPage.ClickColour1();
-
-        orderPage.ClickFinalOrderButton();
-
-        orderPage.ClickYesOrderButton();
+    // Источник тестовых данных
+    @Parameterized.Parameters(name = "{0}")
+    public static Collection<Object[]> testData() {
+        return Arrays.asList(new Object[][]{
+                {
+                        "Тест 1: Верхняя кнопка, Анна",
+                        OrderButton.UPPER,
+                        "Анна", "Каренина", "Ломоносовский проспект, 18", "Университет",
+                        "+79169998800", "31.05.2026", "сутки", "чёрный жемчуг"
+                },
+                {
+                        "Тест 2: Верхняя кнопка, Екатерина",
+                        OrderButton.UPPER,
+                        "Екатерина", "Великая", "Екатерининский дворец,1", "Бутырская",
+                        "+79168889966", "09.07.2026", "двое суток", "серая безысходность"
+                },
+                {
+                        "Тест 3: Средняя кнопка, Петр",
+                        OrderButton.MIDDLE,
+                        "Петр", "Рюрикович", "Москва, Лубянка, 28", "Лубянка",
+                        "89162356535", "16.10.2026", "четверо суток", "чёрный жемчуг"
+                }
+        });
     }
 
+    @Test
+    public void testOrderFlow() {
+
+        mainPage.openMainPage();
+        mainPage.acceptCookiesButton();
+
+
+        if (orderButton == OrderButton.UPPER) {
+            mainPage.clickOrderUpperButton();
+        } else {
+            mainPage.clickOrderMiddleButton();
+        }
+
+        orderPage.fillName(name);
+        orderPage.fillSurname(surname);
+        orderPage.fillAddress(address);
+        orderPage.fillStation(station);
+        orderPage.fillPhone(phone);
+        orderPage.clickNextButton();
+
+        orderPage.fillDate(date);
+        orderPage.selectRentalPeriod(rentalPeriod);
+        orderPage.selectColor(color);
+        orderPage.clickFinalOrderButton();
+
+        orderPage.clickYesOrderButton();
+
+        orderPage.verifySuccessOrder();
+
+    }
 }
-

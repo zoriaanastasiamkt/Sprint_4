@@ -1,166 +1,115 @@
 package Pages;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
-
 public class OrderPage {
-    WebDriver driver;
-    WebDriverWait wait;
+    private WebDriver driver;
+    private WebDriverWait wait;
 
+    // ЛОКАТОРЫ
+    private static final By NAME_INPUT = By.xpath("//input[@placeholder='* Имя']");
+    private static final By SURNAME_INPUT = By.xpath("//input[@placeholder='* Фамилия']");
+    private static final By ADDRESS_INPUT = By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']");
+    private static final By STATION_INPUT = By.xpath("//input[@placeholder='* Станция метро']");
+    private static final By PHONE_INPUT = By.xpath("//input[@placeholder='* Телефон: на него позвонит курьер']");
+    private static final By DATE_INPUT = By.xpath("//input[@placeholder='* Когда привезти самокат']");
+    private static final By DROPDOWN_PLACEHOLDER = By.className("Dropdown-placeholder");
+    private static final By NEXT_BUTTON = By.cssSelector("button.Button_Button__ra12g.Button_Middle__1CSJM");
+    private static final By FINAL_ORDER_BUTTON = By.xpath("//button[@class='Button_Button__ra12g Button_Middle__1CSJM']");
+    private static final By YES_ORDER_BUTTON = By.xpath("//button[contains(text(),'Да')]");
+    private static final By SUCCESS_MODAL = By.className("Order_Modal__YZ-D3");
+    private static final By SUCCESS_TEXT = By.xpath("//div[contains(text(), 'Заказ оформлен')]");
+    private static final By COLOR_BLACK = By.xpath("//label[contains(text(),'чёрный жемчуг')]");
+    private static final By COLOR_GRAY = By.xpath("//label[contains(text(),'серая безысходность')]");
 
     public OrderPage(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
     }
 
-    //Раздел 1 с полями для заполнения
+    // МЕТОДЫ
+    //Часть 1
 
-    // Имя
-
-    public void ClickAndFillNamePlaceHolder1() {
-        driver.findElement(By.xpath("//input[@placeholder='* Имя']")).sendKeys("Анна");
+    public void fillName(String name) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(NAME_INPUT)).sendKeys(name);
     }
 
-    public void ClickAndFillNamePlaceHolder2() {
-        driver.findElement(By.xpath("//input[@placeholder='* Имя']")).sendKeys("Екатерина");
+    public void fillSurname(String surname) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(SURNAME_INPUT)).sendKeys(surname);
     }
 
-    public void ClickAndFillNamePlaceHolder3() {
-        driver.findElement(By.xpath("//input[@placeholder='* Имя']")).sendKeys("Петр");
+    public void fillAddress(String address) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(ADDRESS_INPUT)).sendKeys(address);
     }
 
-    //Фамилия
-    public void ClickAndFillSurnamePlaceHolder1() {
-        driver.findElement(By.xpath("//input[@placeholder='* Фамилия']")).sendKeys("Каренина");
+    public void fillStation(String station) {
+        WebElement stationField = wait.until(ExpectedConditions.elementToBeClickable(STATION_INPUT));
+        stationField.click();
+        By stationOption = By.xpath("//div[contains(text(), '" + station + "')]");
+        wait.until(ExpectedConditions.elementToBeClickable(stationOption)).click();
     }
 
-    public void ClickAndFillSurnamePlaceHolder2() {
-        driver.findElement(By.xpath("//input[@placeholder='* Фамилия']")).sendKeys("Великая");
+    public void fillPhone(String phone) {
+        WebElement phoneField = wait.until(ExpectedConditions.elementToBeClickable(PHONE_INPUT));
+        phoneField.sendKeys(phone);
     }
 
-    public void ClickAndFillSurnamePlaceHolder3() {
-        driver.findElement(By.xpath("//input[@placeholder='* Фамилия']")).sendKeys("Рюрикович");
+    //Часть 2
+    public void fillDate(String date) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(DATE_INPUT)).sendKeys(date, Keys.ENTER);
     }
 
-    //Адрес
-    public void ClickAndFillAddressPlaceHolder1() {
-        driver.findElement(By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']")).sendKeys("Ломоносовский проспект, 18");
+    public void selectRentalPeriod(String periodText) {
+        wait.until(ExpectedConditions.elementToBeClickable(DROPDOWN_PLACEHOLDER)).click();
+        By periodOption = By.xpath("//div[contains(text(), '" + periodText + "')]");
+        wait.until(ExpectedConditions.elementToBeClickable(periodOption)).click();
     }
 
-    public void ClickAndFillAddressPlaceHolder2() {
-        driver.findElement(By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']")).sendKeys("Екатерининский дворец,1");
+    public void selectColor(String color) {
+        By colorLocator = "чёрный жемчуг".equalsIgnoreCase(color) ? COLOR_BLACK : COLOR_GRAY;
+        wait.until(ExpectedConditions.elementToBeClickable(colorLocator)).click();
     }
 
-    public void ClickAndFillAddressPlaceHolder3() {
-        driver.findElement(By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']")).sendKeys("Москва, Лубянка, 28");
-    }
-    // Станция метро
-    public void ClickAndFillStationPlaceHolder1() {
-        driver.findElement(By.xpath("//input[@placeholder='* Станция метро']")).click();
-        driver.findElement(By.xpath("//div[contains(text(), 'Университет')]")).click();
+    // Нажатия кнопок
+
+    public void clickNextButton() {
+        wait.until(ExpectedConditions.elementToBeClickable(NEXT_BUTTON)).click();
     }
 
-    public void ClickAndFillStationPlaceHolder2() {
-        driver.findElement(By.xpath("//input[@placeholder='* Станция метро']")).click();
-        driver.findElement(By.xpath("//div[contains(text(), 'Бутырская')]")).click();
+    public void clickFinalOrderButton() {
+        wait.until(ExpectedConditions.elementToBeClickable(FINAL_ORDER_BUTTON)).click();
     }
 
-    public void ClickAndFillStationPlaceHolder3() {
-        driver.findElement(By.xpath("//input[@placeholder='* Станция метро']")).click();
-        driver.findElement(By.xpath("//div[contains(text(), 'Лубянка')]")).click();
+    public void clickYesOrderButton() {
+        WebElement yesButton = wait.until(ExpectedConditions.elementToBeClickable(YES_ORDER_BUTTON));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", yesButton);
+        try {
+            yesButton.click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", yesButton);
+        }
     }
 
-    //Телефон
-    private By PhoneInput = By.xpath("//input[@placeholder='* Телефон: на него позвонит курьер']");
+    // Выполнения проверок
 
-    public void ClickAndFillPhonePlaceHolder1 () {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        WebElement phoneField = wait.until(
-                ExpectedConditions.elementToBeClickable(PhoneInput));
-
-        phoneField.sendKeys("+79169998800");
+    public void verifySuccessOrder() {
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_TEXT));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            try {
+                WebElement modal = wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_MODAL));
+                String modalText = modal.getText().toLowerCase();
+                if (!modalText.contains("заказ оформлен") && !modalText.contains("успешно")) {
+                    throw new AssertionError(
+                            "Модальное окно найдено, но не содержит текст успеха. Текст: '" + modalText + "'");
+                }
+            } catch (org.openqa.selenium.TimeoutException ex) {
+                throw new AssertionError("Модальное окно успешного заказа не появилось за время ожидания");
+            }
+        }
     }
 
-    public void ClickAndFillPhonePlaceHolder2 () {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        WebElement phoneField = wait.until(
-                ExpectedConditions.elementToBeClickable(PhoneInput));
-
-        phoneField.sendKeys("+79168889966");
-    }
-
-
-    public void ClickAndFillPhonePlaceHolder3 () {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        WebElement phoneField = wait.until(
-                ExpectedConditions.elementToBeClickable(PhoneInput));
-
-        phoneField.sendKeys("89162356535");
-    }
-
-    //Кнопка Далее
-    public void ClickNextButton () {
-        driver.findElement(By.cssSelector("button.Button_Button__ra12g.Button_Middle__1CSJM")).click();
-    }
-
-    //Раздел 2 с полями для заполнения
-    //Дата доставки самоката
-    public void ClickAndFillDatePlaceHolder1 () {
-        driver.findElement(By.xpath("//input[@placeholder='* Когда привезти самокат']")).sendKeys("31.05.2026", Keys.ENTER);
-
-    }
-
-    public void ClickAndFillDatePlaceHolder2 () {
-        driver.findElement(By.xpath("//input[@placeholder='* Когда привезти самокат']")).sendKeys("09.07.2026", Keys.ENTER);
-
-    }
-
-    public void ClickAndFillDatePlaceHolder3 () {
-        driver.findElement(By.xpath("//input[@placeholder='* Когда привезти самокат']")).sendKeys("16.10.2026", Keys.ENTER);
-
-    }
-
-    // Срок аренды
-    public void ClickPickTimePlaceHolder1 () {
-        driver.findElement(By.xpath("//div[@class='Dropdown-placeholder']")).click();
-        driver.findElement(By.xpath("//div[contains(text(), 'сутки')]")).click();
-    }
-
-    public void ClickPickTimePlaceHolder2 () {
-        driver.findElement(By.xpath("//div[@class='Dropdown-placeholder']")).click();
-        driver.findElement(By.xpath("//div[contains(text(), 'двое суток')]")).click();
-    }
-
-    public void ClickPickTimePlaceHolder3 () {
-        driver.findElement(By.xpath("//div[@class='Dropdown-placeholder']")).click();
-        driver.findElement(By.xpath("//div[contains(text(), 'четверо суток')]")).click();
-    }
-
-    // Цвет
-    public void ClickColour1 () {
-        driver.findElement(By.xpath("//label[contains(text(),'чёрный жемчуг')]")).click();
-    }
-
-    public void ClickColour2 () {
-        driver.findElement(By.xpath("//label[contains(text(),'серая безысходность')]")).click();
-    }
-
-    public void ClickFinalOrderButton () {
-        driver.findElement(By.xpath("//button[@class='Button_Button__ra12g Button_Middle__1CSJM']")).click();
-    }
-
-//Кнопка Заказать
-
-    public void ClickYesOrderButton() {
-        driver.findElement(By.cssSelector("body > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(5) > div:nth-child(2) > button:nth-child(2)")).click();
-    }
-
-    //    Заказ оформлен
-    public WebElement getErrorMessage() {
-        WebElement errorMessage = driver.findElement(By.xpath("//div[@class='Order_ModalHeader__3FDaJ']"));
-        return errorMessage;
-    }
 }

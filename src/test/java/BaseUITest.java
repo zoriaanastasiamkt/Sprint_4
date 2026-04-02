@@ -15,6 +15,13 @@ public class BaseUITest {
 
     // Открываем браузер
 
+//    @Before
+//    public void setUpBrowser() {
+//            driver = new FirefoxDriver();
+//            WebDriverManager.firefoxdriver().setup();
+//            mainPage = new MainPage(driver);
+//            orderPage = new OrderPage(driver);
+//        }
     @Before
     public void setUpBrowser() {
         String browser  = System.getProperty("browser", "chrome");
