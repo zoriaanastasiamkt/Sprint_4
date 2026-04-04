@@ -3,6 +3,7 @@ package Pages;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 
 public class OrderPage {
@@ -31,6 +32,12 @@ public class OrderPage {
     }
 
     // МЕТОДЫ
+
+    //Прогрузка страницы Заказа
+    public void waitForOrderPageLoaded() {
+        wait.until(ExpectedConditions.presenceOfElementLocated(NAME_INPUT));
+    }
+
     //Часть 1
 
     public void fillName(String name) {
@@ -86,30 +93,14 @@ public class OrderPage {
     public void clickYesOrderButton() {
         WebElement yesButton = wait.until(ExpectedConditions.elementToBeClickable(YES_ORDER_BUTTON));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", yesButton);
-        try {
-            yesButton.click();
-        } catch (ElementClickInterceptedException e) {
-            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", yesButton);
-        }
+        yesButton.click();
     }
 
     // Выполнения проверок
 
     public void verifySuccessOrder() {
-        try {
-            wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_TEXT));
-        } catch (org.openqa.selenium.TimeoutException e) {
-            try {
-                WebElement modal = wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_MODAL));
-                String modalText = modal.getText().toLowerCase();
-                if (!modalText.contains("заказ оформлен") && !modalText.contains("успешно")) {
-                    throw new AssertionError(
-                            "Модальное окно найдено, но не содержит текст успеха. Текст: '" + modalText + "'");
-                }
-            } catch (org.openqa.selenium.TimeoutException ex) {
-                throw new AssertionError("Модальное окно успешного заказа не появилось за время ожидания");
-            }
-        }
+        wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_TEXT));
     }
+
 
 }

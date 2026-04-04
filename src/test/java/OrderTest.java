@@ -81,6 +81,8 @@ public class OrderTest extends BaseUITest {
             mainPage.clickOrderMiddleButton();
         }
 
+        orderPage.waitForOrderPageLoaded();
+
         orderPage.fillName(name);
         orderPage.fillSurname(surname);
         orderPage.fillAddress(address);
