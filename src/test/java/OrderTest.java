@@ -5,6 +5,8 @@ import org.junit.runners.Parameterized;
 import java.util.Arrays;
 import java.util.Collection;
 
+import static org.junit.Assert.assertTrue;
+
 @RunWith(Parameterized.class)
 public class OrderTest extends BaseUITest {
 
@@ -97,7 +99,9 @@ public class OrderTest extends BaseUITest {
 
         orderPage.clickYesOrderButton();
 
-        orderPage.verifySuccessOrder();
+         String successMessage = orderPage.getSuccessMessage();
+         assertTrue(successMessage.contains("Заказ оформлен")
+         );
 
     }
 }

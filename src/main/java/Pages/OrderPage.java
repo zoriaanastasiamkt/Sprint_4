@@ -98,9 +98,8 @@ public class OrderPage {
 
     // Выполнения проверок
 
-    public void verifySuccessOrder() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_TEXT));
+    public String getSuccessMessage() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(SUCCESS_TEXT)).getText().trim();
     }
-
 
 }

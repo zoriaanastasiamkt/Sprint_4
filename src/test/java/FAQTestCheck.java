@@ -5,6 +5,8 @@ import org.junit.runners.Parameterized;
 import java.util.Arrays;
 import java.util.Collection;
 
+import static org.junit.Assert.assertEquals;
+
 
 @RunWith(Parameterized.class)
 public class FAQTestCheck extends BaseUITest {
@@ -38,7 +40,11 @@ public class FAQTestCheck extends BaseUITest {
 
         mainPage.clickQuestionByNumber(questionNumber);
 
-        mainPage.verifyAnswer(questionNumber, expectedAnswer);
+        String actualAnswer = mainPage.getAnswerText(questionNumber);
+        assertEquals(
+                String.format("Ответ на вопрос №%d должен совпадать", questionNumber),
+                expectedAnswer, actualAnswer);
+
     }
 }
 

@@ -48,11 +48,17 @@ public class MainPage {
     }
 
     // Проверка ответа
-    public void verifyAnswer(int number, String expectedAnswer) {
+
+    public String getAnswerText(int number) {
         By answerLocator = By.cssSelector(Config.FAQ_ANSWER_CSS_PREFIX + number + " p");
-        String actualText = wait.until(ExpectedConditions.visibilityOfElementLocated(answerLocator)).getText().trim();
-        assertEquals("Текст ответа на вопрос №" + number + " не совпадает", expectedAnswer, actualText);
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(answerLocator)).getText().trim();
     }
+
+//    public void verifyAnswer(int number, String expectedAnswer) {
+//        By answerLocator = By.cssSelector(Config.FAQ_ANSWER_CSS_PREFIX + number + " p");
+//        String actualText = wait.until(ExpectedConditions.visibilityOfElementLocated(answerLocator)).getText().trim();
+//        assertEquals("Текст ответа на вопрос №" + number + " не совпадает", expectedAnswer, actualText);
+//    }
 
     //ВТОРОЕ ЗАДАНИЕ (с кнопкой ЗАКАЗАТЬ) - элементы и методы
 
